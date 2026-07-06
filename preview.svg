@@ -1,0 +1,162 @@
+<svg class="rich-terminal" viewBox="0 0 1116 660.0" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-1998620114-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-1998620114-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-1998620114-r1 { fill: #c5c8c6 }
+.terminal-1998620114-r2 { fill: #1984e9 }
+.terminal-1998620114-r3 { fill: #68a0b3;font-weight: bold }
+.terminal-1998620114-r4 { fill: #98729f;font-weight: bold }
+.terminal-1998620114-r5 { fill: #868887 }
+.terminal-1998620114-r6 { fill: #1f5f9c }
+.terminal-1998620114-r7 { fill: #d0b344;font-weight: bold }
+.terminal-1998620114-r8 { fill: #c5c8c6;font-weight: bold }
+.terminal-1998620114-r9 { fill: #555555 }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-1998620114-clip-terminal">
+      <rect x="0" y="0" width="1097.0" height="609.0" />
+    </clipPath>
+    <clipPath id="terminal-1998620114-line-0">
+    <rect x="0" y="1.5" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-1">
+    <rect x="0" y="25.9" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-2">
+    <rect x="0" y="50.3" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-3">
+    <rect x="0" y="74.7" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-4">
+    <rect x="0" y="99.1" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-5">
+    <rect x="0" y="123.5" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-6">
+    <rect x="0" y="147.9" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-7">
+    <rect x="0" y="172.3" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-8">
+    <rect x="0" y="196.7" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-9">
+    <rect x="0" y="221.1" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-10">
+    <rect x="0" y="245.5" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-11">
+    <rect x="0" y="269.9" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-12">
+    <rect x="0" y="294.3" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-13">
+    <rect x="0" y="318.7" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-14">
+    <rect x="0" y="343.1" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-15">
+    <rect x="0" y="367.5" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-16">
+    <rect x="0" y="391.9" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-17">
+    <rect x="0" y="416.3" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-18">
+    <rect x="0" y="440.7" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-19">
+    <rect x="0" y="465.1" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-20">
+    <rect x="0" y="489.5" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-21">
+    <rect x="0" y="513.9" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-22">
+    <rect x="0" y="538.3" width="1098" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-1998620114-line-23">
+    <rect x="0" y="562.7" width="1098" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1114" height="658" rx="8"/><text class="terminal-1998620114-title" fill="#c5c8c6" text-anchor="middle" x="557" y="27">CipherSmith</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-1998620114-clip-terminal)">
+    
+    <g class="terminal-1998620114-matrix">
+    <text class="terminal-1998620114-r1" x="1098" y="20" textLength="12.2" clip-path="url(#terminal-1998620114-line-0)">
+</text><text class="terminal-1998620114-r2" x="0" y="44.4" textLength="1098" clip-path="url(#terminal-1998620114-line-1)">╭────────────────────────────────────────────────────────────────────────────────────────╮</text><text class="terminal-1998620114-r1" x="1098" y="44.4" textLength="12.2" clip-path="url(#terminal-1998620114-line-1)">
+</text><text class="terminal-1998620114-r2" x="0" y="68.8" textLength="12.2" clip-path="url(#terminal-1998620114-line-2)">│</text><text class="terminal-1998620114-r2" x="1085.8" y="68.8" textLength="12.2" clip-path="url(#terminal-1998620114-line-2)">│</text><text class="terminal-1998620114-r1" x="1098" y="68.8" textLength="12.2" clip-path="url(#terminal-1998620114-line-2)">
+</text><text class="terminal-1998620114-r2" x="0" y="93.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-3)">│</text><text class="terminal-1998620114-r3" x="36.6" y="93.2" textLength="134.2" clip-path="url(#terminal-1998620114-line-3)">CipherSmith</text><text class="terminal-1998620114-r4" x="195.2" y="93.2" textLength="48.8" clip-path="url(#terminal-1998620114-line-3)">v2.0</text><text class="terminal-1998620114-r2" x="1085.8" y="93.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-3)">│</text><text class="terminal-1998620114-r1" x="1098" y="93.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-3)">
+</text><text class="terminal-1998620114-r2" x="0" y="117.6" textLength="12.2" clip-path="url(#terminal-1998620114-line-4)">│</text><text class="terminal-1998620114-r5" x="36.6" y="117.6" textLength="439.2" clip-path="url(#terminal-1998620114-line-4)">🔐&#160;&#160;cryptography&#160;challenge&#160;toolkit&#160;&#160;🔐</text><text class="terminal-1998620114-r2" x="1085.8" y="117.6" textLength="12.2" clip-path="url(#terminal-1998620114-line-4)">│</text><text class="terminal-1998620114-r1" x="1098" y="117.6" textLength="12.2" clip-path="url(#terminal-1998620114-line-4)">
+</text><text class="terminal-1998620114-r2" x="0" y="142" textLength="12.2" clip-path="url(#terminal-1998620114-line-5)">│</text><text class="terminal-1998620114-r2" x="1085.8" y="142" textLength="12.2" clip-path="url(#terminal-1998620114-line-5)">│</text><text class="terminal-1998620114-r1" x="1098" y="142" textLength="12.2" clip-path="url(#terminal-1998620114-line-5)">
+</text><text class="terminal-1998620114-r2" x="0" y="166.4" textLength="24.4" clip-path="url(#terminal-1998620114-line-6)">╰─</text><text class="terminal-1998620114-r2" x="24.4" y="166.4" textLength="109.8" clip-path="url(#terminal-1998620114-line-6)">─────────</text><text class="terminal-1998620114-r6" x="146.4" y="166.4" textLength="805.2" clip-path="url(#terminal-1998620114-line-6)">Encoding&#160;·&#160;Classical&#160;·&#160;XOR&#160;·&#160;RSA&#160;·&#160;Analyzer&#160;·&#160;PRNG&#160;·&#160;Block&#160;Ciphers</text><text class="terminal-1998620114-r2" x="963.8" y="166.4" textLength="109.8" clip-path="url(#terminal-1998620114-line-6)">─────────</text><text class="terminal-1998620114-r2" x="1073.6" y="166.4" textLength="24.4" clip-path="url(#terminal-1998620114-line-6)">─╯</text><text class="terminal-1998620114-r1" x="1098" y="166.4" textLength="12.2" clip-path="url(#terminal-1998620114-line-6)">
+</text><text class="terminal-1998620114-r1" x="1098" y="190.8" textLength="12.2" clip-path="url(#terminal-1998620114-line-7)">
+</text><text class="terminal-1998620114-r1" x="1098" y="215.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-8)">
+</text><text class="terminal-1998620114-r1" x="1098" y="239.6" textLength="12.2" clip-path="url(#terminal-1998620114-line-9)">
+</text><text class="terminal-1998620114-r7" x="24.4" y="264" textLength="36.6" clip-path="url(#terminal-1998620114-line-10)">▸&#160;&#160;</text><text class="terminal-1998620114-r7" x="97.6" y="264" textLength="256.2" clip-path="url(#terminal-1998620114-line-10)">📦&#160;Encoding&#160;/&#160;Decoding</text><text class="terminal-1998620114-r5" x="524.6" y="264" textLength="549" clip-path="url(#terminal-1998620114-line-10)">Base64,&#160;Base32,&#160;Hex,&#160;Binary&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="264" textLength="12.2" clip-path="url(#terminal-1998620114-line-10)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="288.4" textLength="231.8" clip-path="url(#terminal-1998620114-line-11)">🔑&#160;Classical&#160;Ciphers</text><text class="terminal-1998620114-r5" x="524.6" y="288.4" textLength="549" clip-path="url(#terminal-1998620114-line-11)">Caesar,&#160;ROT13,&#160;Vigenère&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="288.4" textLength="12.2" clip-path="url(#terminal-1998620114-line-11)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="312.8" textLength="195.2" clip-path="url(#terminal-1998620114-line-12)">🔄&#160;XOR&#160;Operations</text><text class="terminal-1998620114-r5" x="524.6" y="312.8" textLength="549" clip-path="url(#terminal-1998620114-line-12)">Single-byte,&#160;Repeating-key&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="312.8" textLength="12.2" clip-path="url(#terminal-1998620114-line-12)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="337.2" textLength="183" clip-path="url(#terminal-1998620114-line-13)">🔎&#160;Auto&#160;Analyzer</text><text class="terminal-1998620114-r5" x="524.6" y="337.2" textLength="549" clip-path="url(#terminal-1998620114-line-13)">Detect&#160;&amp;&#160;decode&#160;automatically&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="337.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-13)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="361.6" textLength="256.2" clip-path="url(#terminal-1998620114-line-14)">🔢&#160;Number&#160;Theory&#160;/&#160;RSA</text><text class="terminal-1998620114-r5" x="524.6" y="361.6" textLength="549" clip-path="url(#terminal-1998620114-line-14)">RSA&#160;attacks,&#160;factorization&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="361.6" textLength="12.2" clip-path="url(#terminal-1998620114-line-14)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="386" textLength="158.6" clip-path="url(#terminal-1998620114-line-15)">🔢&#160;LCG&#160;Cracker</text><text class="terminal-1998620114-r5" x="524.6" y="386" textLength="549" clip-path="url(#terminal-1998620114-line-15)">Recover&#160;LCG&#160;parameters&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="386" textLength="12.2" clip-path="url(#terminal-1998620114-line-15)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="410.4" textLength="231.8" clip-path="url(#terminal-1998620114-line-16)">🎰&#160;MT19937&#160;Predictor</text><text class="terminal-1998620114-r5" x="524.6" y="410.4" textLength="549" clip-path="url(#terminal-1998620114-line-16)">Clone&#160;from&#160;624&#160;outputs&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="410.4" textLength="12.2" clip-path="url(#terminal-1998620114-line-16)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="434.8" textLength="305" clip-path="url(#terminal-1998620114-line-17)">📟&#160;LFSR&#160;/&#160;Berlekamp-Massey</text><text class="terminal-1998620114-r5" x="524.6" y="434.8" textLength="549" clip-path="url(#terminal-1998620114-line-17)">Recover&#160;LFSR&#160;from&#160;bits&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="434.8" textLength="12.2" clip-path="url(#terminal-1998620114-line-17)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="459.2" textLength="268.4" clip-path="url(#terminal-1998620114-line-18)">🧱&#160;Block&#160;Cipher&#160;Attacks</text><text class="terminal-1998620114-r5" x="524.6" y="459.2" textLength="549" clip-path="url(#terminal-1998620114-line-18)">ECB,&#160;CBC,&#160;padding&#160;oracle,&#160;CTR&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="459.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-18)">
+</text><text class="terminal-1998620114-r8" x="97.6" y="483.6" textLength="73.2" clip-path="url(#terminal-1998620114-line-19)">🚪&#160;Exit</text><text class="terminal-1998620114-r5" x="524.6" y="483.6" textLength="549" clip-path="url(#terminal-1998620114-line-19)">Quit&#160;CipherSmith&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text><text class="terminal-1998620114-r1" x="1098" y="483.6" textLength="12.2" clip-path="url(#terminal-1998620114-line-19)">
+</text><text class="terminal-1998620114-r1" x="1098" y="508" textLength="12.2" clip-path="url(#terminal-1998620114-line-20)">
+</text><text class="terminal-1998620114-r1" x="1098" y="532.4" textLength="12.2" clip-path="url(#terminal-1998620114-line-21)">
+</text><text class="terminal-1998620114-r9" x="0" y="556.8" textLength="1098" clip-path="url(#terminal-1998620114-line-22)">┌────────────────────────────────────────────────────────────────────────────────────────┐</text><text class="terminal-1998620114-r1" x="1098" y="556.8" textLength="12.2" clip-path="url(#terminal-1998620114-line-22)">
+</text><text class="terminal-1998620114-r9" x="0" y="581.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-23)">│</text><text class="terminal-1998620114-r1" x="24.4" y="581.2" textLength="475.8" clip-path="url(#terminal-1998620114-line-23)">↑↓&#160;Navigate&#160;&#160;⏎&#160;Select&#160;&#160;q&#160;Quit&#160;&#160;Esc&#160;Back</text><text class="terminal-1998620114-r9" x="1085.8" y="581.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-23)">│</text><text class="terminal-1998620114-r1" x="1098" y="581.2" textLength="12.2" clip-path="url(#terminal-1998620114-line-23)">
+</text><text class="terminal-1998620114-r9" x="0" y="605.6" textLength="1098" clip-path="url(#terminal-1998620114-line-24)">└────────────────────────────────────────────────────────────────────────────────────────┘</text><text class="terminal-1998620114-r1" x="1098" y="605.6" textLength="12.2" clip-path="url(#terminal-1998620114-line-24)">
+</text>
+    </g>
+    </g>
+</svg>
