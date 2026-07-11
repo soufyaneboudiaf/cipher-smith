@@ -8,3 +8,5 @@ from .substitution import *
 from .transposition import *
 from .prng import *
 from .block_ciphers import *
+from .dsa_attack import *
+from .gcm_forbidden import *

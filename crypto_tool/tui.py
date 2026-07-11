@@ -46,6 +46,15 @@ from .block_ciphers import (
     cbc_bit_flip, padding_oracle_attack, pad_pkcs7, unpad_pkcs7,
     ctr_nonce_reuse, crib_drag, ctr_nonce_reuse_full,
 )
+from .dsa_attack import (
+    recover_k_from_nonce_reuse,
+    recover_private_key_from_nonce_reuse,
+    recover_private_key_from_multiple_sigs,
+)
+from .gcm_forbidden import (
+    recover_ghash_key, recover_keystream,
+    decrypt_with_keystream, forge_tag, ghash,
+)
 from .utils import (
     score_text, chi_squared, has_common_words,
     is_printable, ENGLISH_FREQ,
@@ -147,6 +156,8 @@ def main_menu_loop():
                 ("B", "🎰 MT19937 Predictor", "Clone Mersenne Twister from 624 outputs"),
                 ("C", "📟 LFSR / Berlekamp-Massey", "Recover LFSR from output bits"),
                 ("D", "🧱 Block Cipher Attacks", "ECB oracle, CBC bit-flip, padding oracle, CTR nonce reuse"),
+                ("E", "📝 DSA/ECDSA Nonce Reuse", "Recover private key from same-k signatures"),
+                ("F", "🔐 GCM Forbidden Attack", "Recover key/plaintext from reused nonce"),
                 ("0", "🚪 Exit", "Quit the toolkit"),
             ],
             footer="↑↓ Navigate  ↵ Select  q Quit",
@@ -182,6 +193,10 @@ def main_menu_loop():
             menu_lfsr()
         elif choice == "D":
             menu_block_ciphers()
+        elif choice == "E":
+            menu_dsa_attack()
+        elif choice == "F":
+            menu_gcm_forbidden()
 
 
 # ============================================================
@@ -1016,6 +1031,136 @@ def menu_block_ciphers():
         except Exception as e:
             console.print(f"[red]Error: {e}[/red]")
             wait()
+
+
+# ============================================================
+# E. DSA/ECDSA NONCE REUSE ATTACK
+# ============================================================
+
+def menu_dsa_attack():
+    clear()
+    console.print(Panel(
+        "[bold]DSA/ECDSA Nonce Reuse Attack[/bold]\n\n"
+        "When two signatures share the same nonce k (same r value),\n"
+        "the private key can be recovered directly:\n\n"
+        "  [cyan]s1 = k⁻¹(z1 + r·d) mod n[/cyan]\n"
+        "  [cyan]s2 = k⁻¹(z2 + r·d) mod n[/cyan]\n\n"
+        "  Subtract: [bold]k = (z1−z2)·(s1−s2)⁻¹ mod n[/bold]\n"
+        "  Then:     [bold]d = (s1·k − z1)·r⁻¹ mod n[/bold]\n\n"
+        "Enter two signatures (r, s1, s2) with the message hashes (z1, z2)\n"
+        "and the subgroup order n.",
+        title="📝 DSA/ECDSA Attack",
+        border_style="yellow",
+    ))
+
+    try:
+        r_input = Prompt.ask("[bold]r (same in both signatures)[/bold]")
+        r = int(r_input, 16) if r_input.startswith("0x") else int(r_input)
+
+        s1_input = Prompt.ask("[bold]s1 (first signature)[/bold]")
+        s1 = int(s1_input, 16) if s1_input.startswith("0x") else int(s1_input)
+
+        s2_input = Prompt.ask("[bold]s2 (second signature)[/bold]")
+        s2 = int(s2_input, 16) if s2_input.startswith("0x") else int(s2_input)
+
+        z1_input = Prompt.ask("[bold]z1 (hash of first message, as int)[/bold]")
+        z1 = int(z1_input, 16) if z1_input.startswith("0x") else int(z1_input)
+
+        z2_input = Prompt.ask("[bold]z2 (hash of second message, as int)[/bold]")
+        z2 = int(z2_input, 16) if z2_input.startswith("0x") else int(z2_input)
+
+        n_input = Prompt.ask("[bold]n (subgroup order)[/bold]")
+        n = int(n_input, 16) if n_input.startswith("0x") else int(n_input)
+
+        d, k = recover_private_key_from_nonce_reuse(r, s1, s2, z1, z2, n)
+
+        show_panel("🔓 Key Recovered!",
+            f"[bold green]Private key d:[/bold green] {d}\n"
+            f"[green]  Hex:[/green] {hex(d)}\n\n"
+            f"[bold yellow]Nonce k:[/bold yellow] {k}\n"
+            f"[yellow]  Hex:[/yellow] {hex(k)}\n\n"
+            f"[dim]Verify: (s1·k − z1) · r⁻¹ ≡ (s2·k − z2) · r⁻¹  (mod n)[/dim]",
+            "green")
+
+    except Exception as e:
+        console.print(f"[red]Error: {e}[/red]")
+        wait()
+
+
+# ============================================================
+# F. GCM FORBIDDEN ATTACK
+# ============================================================
+
+def menu_gcm_forbidden():
+    clear()
+    console.print(Panel(
+        "[bold]AES-GCM Nonce Reuse (Forbidden Attack)[/bold]\n\n"
+        "If the same nonce is used twice with the same AES-GCM key:\n"
+        "  • The keystream is identical → C₁ XOR C₂ = P₁ XOR P₂\n"
+        "  • The GHASH authentication key H can be recovered\n"
+        "  • Once H is known, tags can be forged for any ciphertext\n\n"
+        "Enter at least 2 messages encrypted with the same nonce+key.\n"
+        "Each message: AAD (hex), Ciphertext (hex), Tag (hex).",
+        title="🔐 GCM Forbidden Attack",
+        border_style="magenta",
+    ))
+
+    try:
+        n_messages = IntPrompt.ask("[bold]Number of messages[/bold]", default=2)
+        if n_messages < 2:
+            console.print("[red]Need at least 2 messages.[/red]")
+            wait()
+            return
+
+        messages = []
+        for i in range(n_messages):
+            console.print(f"\n[bold cyan]Message {i+1}:[/bold cyan]")
+            aad = Prompt.ask("  AAD (hex, empty if none)", default="")
+            ct = Prompt.ask("  Ciphertext (hex)")
+            tag = Prompt.ask("  Tag (hex)")
+
+            aad_bytes = bytes.fromhex(aad) if aad else b''
+            ct_bytes = bytes.fromhex(ct)
+            tag_bytes = bytes.fromhex(tag)
+            messages.append((aad_bytes, ct_bytes, tag_bytes))
+
+        # Step 1: Recover GHASH key H and keystream
+        console.print("\n[yellow]Recovering GHASH key H and keystream...[/yellow]")
+        ciphertexts = [m[1] for m in messages]
+        ks, h, ek_j0 = recover_keystream(messages)
+        if h is not None:
+            console.print(f"[green]GHASH key H recovered:[/green] {hex(h)}")
+            console.print(f"[green]E(K, J0) recovered:[/green] {ek_j0.hex()}")
+        else:
+            console.print("[yellow]Could not uniquely determine H (need 3+ messages).[/yellow]")
+
+        if ks is None or len(ks) == 0:
+            console.print("[red]Keystream recovery failed.[/red]")
+            wait()
+            return
+
+        # Step 2: Decrypt
+        plaintexts = decrypt_with_keystream(ciphertexts, ks)
+
+        console.print()
+        for i, pt in enumerate(plaintexts):
+            console.print(f"[bold]Plaintext {i+1}:[/bold] {pt.decode(errors='replace')}")
+
+        # Option to forge a tag
+        if h is not None and ek_j0 and Prompt.ask("\n[dim]Forge a tag for custom data?[/dim]",
+                                                   choices=["y", "n"], default="n") == "y":
+            forge_aad = Prompt.ask("  AAD (hex, empty if none)", default="")
+            forge_ct = Prompt.ask("  Ciphertext (hex)")
+            forge_aad_bytes = bytes.fromhex(forge_aad) if forge_aad else b''
+            forge_ct_bytes = bytes.fromhex(forge_ct)
+            forged = forge_tag(h, forge_aad_bytes, forge_ct_bytes, ek_j0)
+            console.print(f"[bold green]Forged tag:[/bold green] {forged.hex()}")
+
+        wait()
+
+    except Exception as e:
+        console.print(f"[red]Error: {e}[/red]")
+        wait()
 
 
 # ============================================================
