@@ -10,3 +10,5 @@ from .prng import *
 from .block_ciphers import *
 from .dsa_attack import *
 from .gcm_forbidden import *
+from .hash_ext import *
+from .dh_attacks import *

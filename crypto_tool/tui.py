@@ -59,6 +59,14 @@ from .utils import (
     score_text, chi_squared, has_common_words,
     is_printable, ENGLISH_FREQ,
 )
+from .hash_ext import (
+    md5_extend, sha1_extend, sha256_extend,
+    md5_pad, sha1_pad, sha256_pad,
+)
+from .dh_attacks import (
+    bsgs, pohlig_hellman, small_subgroup_attack, check_dh_parameters,
+    find_small_factors,
+)
 from .select_menu import select, select_sub
 
 console = Console()
@@ -158,6 +166,8 @@ def main_menu_loop():
                 ("D", "🧱 Block Cipher Attacks", "ECB oracle, CBC bit-flip, padding oracle, CTR nonce reuse"),
                 ("E", "📝 DSA/ECDSA Nonce Reuse", "Recover private key from same-k signatures"),
                 ("F", "🔐 GCM Forbidden Attack", "Recover key/plaintext from reused nonce"),
+                ("G", "🔗 Hash Length Extension", "MD5/SHA1/SHA256 length extension attack"),
+                ("H", "🔐 Diffie-Hellman Attacks", "BSGS, Pohlig-Hellman, small subgroup, parameter check"),
                 ("0", "🚪 Exit", "Quit the toolkit"),
             ],
             footer="↑↓ Navigate  ↵ Select  q Quit",
@@ -197,6 +207,10 @@ def main_menu_loop():
             menu_dsa_attack()
         elif choice == "F":
             menu_gcm_forbidden()
+        elif choice == "G":
+            menu_hash_ext()
+        elif choice == "H":
+            menu_dh()
 
 
 # ============================================================
@@ -1161,6 +1175,241 @@ def menu_gcm_forbidden():
     except Exception as e:
         console.print(f"[red]Error: {e}[/red]")
         wait()
+
+
+# ============================================================
+# G. HASH LENGTH EXTENSION
+# ============================================================
+
+def menu_hash_ext():
+    while True:
+        clear()
+        choice = select_sub(
+            "🔗 Hash Length Extension",
+            [
+                ("1", "MD5 length extension"),
+                ("2", "SHA1 length extension"),
+                ("3", "SHA256 length extension"),
+                ("b", "← Back"),
+            ],
+            footer="↑↓ Navigate  ↵ Select  Esc/b Back",
+        )
+
+        if choice in ("", "b"):
+            break
+
+        if choice == "1":
+            algo = "md5"
+        elif choice == "2":
+            algo = "sha1"
+        else:
+            algo = "sha256"
+
+        console.print(Panel(
+            "[bold]Hash Length Extension Attack[/bold]\n\n"
+            "Given a known hash H(secret || message) and the length of\n"
+            "(secret || message), compute H(secret || message || suffix)\n"
+            "without knowing the secret.",
+            title=f"🔗 {algo.upper()}",
+            border_style="blue",
+        ))
+
+        try:
+            h = Prompt.ask(f"[bold]{algo.upper()} hash (hex)[/bold]")
+            append_data = Prompt.ask("[bold]Data to append[/bold]")
+            orig_len = IntPrompt.ask("[bold]Length of (secret || message) in bytes[/bold]")
+
+            if algo == "md5":
+                result = md5_extend(h, append_data, orig_len)
+            elif algo == "sha1":
+                result = sha1_extend(h, append_data, orig_len)
+            else:
+                result = sha256_extend(h, append_data, orig_len)
+
+            glue_len = len(md5_pad(orig_len)) if algo == "md5" else (
+                len(sha1_pad(orig_len)) if algo == "sha1" else len(sha256_pad(orig_len))
+            )
+            total = orig_len + glue_len + len(append_data)
+
+            verify_opts = ["y", "n"]
+            do_verify = Prompt.ask(
+                "[dim]Do you have the original full message to verify?[/dim]",
+                choices=verify_opts, default="n"
+            )
+            verify_info = ""
+            if do_verify == "y":
+                orig_data = Prompt.ask("[bold]Enter the original full message[/bold]")
+                if algo == "md5":
+                    from .hash_ext import md5
+                    expected = md5(orig_data.encode() if isinstance(orig_data, str) else orig_data)
+                elif algo == "sha1":
+                    from .hash_ext import sha1
+                    expected = sha1(orig_data.encode() if isinstance(orig_data, str) else orig_data)
+                else:
+                    from .hash_ext import sha256
+                    expected = sha256(orig_data.encode() if isinstance(orig_data, str) else orig_data)
+                ok = expected == h.lower()
+                verify_info = f"\n[green]Verify:[/green] hash of {orig_data!r} = {expected} — {'✓ match' if ok else '[red]✗ MISMATCH[/red]'}"
+
+            show_panel(
+                f"{algo.upper()} Length Extension Result",
+                f"[green]Original hash:[/green]   {h}\n"
+                f"[green]Appended data:[/green]   {append_data}\n"
+                f"[green]Original length:[/green] {orig_len} bytes\n"
+                f"[green]Glue padding:[/green]    {glue_len} bytes\n"
+                f"[green]Total new len:[/green]   {total} bytes\n\n"
+                f"[bold cyan]Extended hash:[/bold cyan] {result}"
+                f"{verify_info}",
+                "cyan",
+            )
+        except Exception as e:
+            console.print(f"[red]Error: {e}[/red]")
+            wait()
+
+
+# ============================================================
+# H. DIFFIE-HELLMAN ATTACKS
+# ============================================================
+
+def menu_dh():
+    while True:
+        clear()
+        choice = select_sub(
+            "🔐 Diffie-Hellman Attacks",
+            [
+                ("1", "Baby-step Giant-step (BSGS)"),
+                ("2", "Pohlig-Hellman DLP solver"),
+                ("3", "Small subgroup attack"),
+                ("4", "Check DH parameters for weaknesses"),
+                ("b", "← Back"),
+            ],
+            footer="↑↓ Navigate  ↵ Select  Esc/b Back",
+        )
+
+        if choice in ("", "b"):
+            break
+
+        try:
+            if choice == "1":
+                console.print(Panel(
+                    "[bold]Baby-step Giant-step[/bold]\n\n"
+                    "Solve g^x ≡ h (mod p) for x < n.\n"
+                    "Best for small search spaces (x < 2³²).",
+                    title="BSGS",
+                    border_style="blue",
+                ))
+                g = int(Prompt.ask("[bold]Generator g[/bold]"))
+                h = int(Prompt.ask("[bold]Result h[/bold]"))
+                p = int(Prompt.ask("[bold]Modulus p[/bold]"))
+                n_input = Prompt.ask("[bold]Upper bound n (optional)[/bold]", default="")
+                n = int(n_input) if n_input else None
+                x = bsgs(g, h, p, n)
+                if x is not None:
+                    show_panel("BSGS Result",
+                        f"[green]Discrete log x =[/green] {x}\n"
+                        f"[dim]Check: {g}^{x} mod {p} = {pow(g, x, p)}[/dim]",
+                        "green")
+                else:
+                    show_panel("BSGS Result", "[yellow]Not found (increase n or check inputs).[/yellow]", "yellow")
+
+            elif choice == "2":
+                console.print(Panel(
+                    "[bold]Pohlig-Hellman DLP Solver[/bold]\n\n"
+                    "Automatically factor p-1 and solve DLP\n"
+                    "using CRT combination of small subgroup solutions.",
+                    title="Pohlig-Hellman",
+                    border_style="blue",
+                ))
+                g = int(Prompt.ask("[bold]Generator g[/bold]"))
+                h = int(Prompt.ask("[bold]Result h[/bold]"))
+                p = int(Prompt.ask("[bold]Modulus p[/bold]"))
+                x = pohlig_hellman(g, h, p)
+                if x is not None:
+                    show_panel("Pohlig-Hellman Result",
+                        f"[green]Discrete log x =[/green] {x}\n"
+                        f"[dim]Check: {g}^{x} mod {p} = {pow(g, x, p)}[/dim]",
+                        "green")
+                else:
+                    show_panel("Pohlig-Hellman Result",
+                        "[yellow]Failed (p-1 has no small factors).[/yellow]", "yellow")
+
+            elif choice == "3":
+                console.print(Panel(
+                    "[bold]Small Subgroup Attack[/bold]\n\n"
+                    "Given a public key, a generator, and a known small factor\n"
+                    "of p-1, recover the secret modulo that factor.\n\n"
+                    "The generator may have order (p-1) or a smaller subgroup.",
+                    title="Small Subgroup Attack",
+                    border_style="blue",
+                ))
+                pub = int(Prompt.ask("[bold]Received public key (int)[/bold]"))
+                g = int(Prompt.ask("[bold]Generator (base point)[/bold]"))
+                p = int(Prompt.ask("[bold]Modulus p[/bold]"))
+                factor = IntPrompt.ask("[bold]Small divisor of p-1[/bold]")
+                x = small_subgroup_attack(pub, g, p, factor)
+                if x is not None:
+                    show_panel("Small Subgroup Attack Result",
+                        f"[green]Secret mod {factor} = {x}[/green]", "green")
+                else:
+                    show_panel("Small Subgroup Attack",
+                        "[yellow]Attack failed (factor may not divide p-1, or secret mod factor = 0).[/yellow]", "yellow")
+
+            elif choice == "4":
+                console.print(Panel(
+                    "[bold]DH Parameter Check[/bold]\n\n"
+                    "Analyze Diffie-Hellman parameters for weaknesses,\n"
+                    "including small subgroup attacks and safe prime status.",
+                    title="DH Parameter Check",
+                    border_style="blue",
+                ))
+                p_input = Prompt.ask("[bold]Modulus p[/bold]")
+                p = int(p_input)
+                g_input = Prompt.ask("[bold]Generator g (optional)[/bold]", default="")
+                g = int(g_input) if g_input else None
+
+                with Progress(SpinnerColumn(), TextColumn("[progress.description]{task.description}"), transient=True) as pbar:
+                    pbar.add_task(description="Analyzing parameters...", total=None)
+                    result = check_dh_parameters(p, g)
+
+                rows = [
+                    ["p", str(result["p"])],
+                    ["Bits", str(result["bits"])],
+                    ["Is prime (likely)", str(result["is_prime"])],
+                    ["Is safe prime", str(result["is_safe_prime"])],
+                ]
+                if result["g"] is not None:
+                    rows.append(["Generator g", str(result["g"])])
+
+                if result["small_factors_of_p_minus_1"]:
+                    sf = ", ".join(str(f) for f in sorted(set(result["small_factors_of_p_minus_1"])))
+                    rows.append(["Small factors of p-1", sf])
+
+                show_table("DH Parameter Analysis",
+                    [{"name": "Property", "style": "cyan"}, {"name": "Value", "style": "green"}],
+                    rows)
+
+                if result["subgroup_attacks"]:
+                    srows = []
+                    for attack in result["subgroup_attacks"]:
+                        srows.append([
+                            str(attack["factor"]),
+                            str(attack["max_secret_bits"]),
+                            "✓" if attack["feasible"] else "✗",
+                        ])
+                    show_table("Subgroup Attack Feasibility",
+                        [{"name": "Factor", "style": "cyan", "justify": "right"},
+                         {"name": "Max secret bits", "style": "yellow", "justify": "right"},
+                         {"name": "Feasible", "style": "green"}],
+                        srows)
+
+                if result["warnings"]:
+                    for w in result["warnings"]:
+                        console.print(f"[yellow]• {w}[/yellow]")
+                    wait()
+
+        except Exception as e:
+            console.print(f"[red]Error: {e}[/red]")
+            wait()
 
 
 # ============================================================

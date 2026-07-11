@@ -46,6 +46,14 @@ from .utils import (
     score_text, chi_squared, has_common_words,
     ENGLISH_FREQ,
 )
+from .hash_ext import (
+    md5, md5_pad, md5_extend,
+    sha1, sha1_pad, sha1_extend,
+    sha256, sha256_pad, sha256_extend,
+)
+from .dh_attacks import (
+    bsgs, pohlig_hellman, small_subgroup_attack, check_dh_parameters,
+)
 
 
 # ── existing commands ──────────────────────────────────────────────
@@ -390,6 +398,106 @@ def cmd_ctr_reuse(args):
             print(f"Plaintext {i+1}: {pt.decode(errors='replace')}")
 
 
+# ── hash extension commands ────────────────────────────────────────
+
+def cmd_hash_ext(args):
+    h = args.hash
+    append = args.append
+    length = args.length
+
+    try:
+        if args.algo == "md5":
+            result = md5_extend(h, append, length)
+        elif args.algo == "sha1":
+            result = sha1_extend(h, append, length)
+        elif args.algo == "sha256":
+            result = sha256_extend(h, append, length)
+        else:
+            print(f"Unsupported algorithm: {args.algo}")
+            return
+
+        glue_len = len(md5_pad(length)) if args.algo == "md5" else (
+            len(sha1_pad(length)) if args.algo == "sha1" else len(sha256_pad(length))
+        )
+        total = length + glue_len + len(append)
+
+        print(f"Algorithm:       {args.algo.upper()}")
+        print(f"Original hash:   {h}")
+        print(f"Appended data:   {append}")
+        print(f"Original length: {length} bytes")
+        print(f"Glue padding:    {glue_len} bytes")
+        print(f"Total new len:   {total} bytes")
+        print(f"Extended hash:   {result}")
+
+        if args.verify is not None:
+            if isinstance(args.verify, str) and args.verify.startswith("0x"):
+                args.verify = bytes.fromhex(args.verify[2:])
+            elif isinstance(args.verify, str):
+                args.verify = args.verify.encode()
+            data = args.verify
+            if args.algo == "md5":
+                expected = md5(data)
+                ok = expected == h.lower()
+            elif args.algo == "sha1":
+                expected = sha1(data)
+                ok = expected == h.lower()
+            elif args.algo == "sha256":
+                expected = sha256(data)
+                ok = expected == h.lower()
+            print(f"Verify: original hash of {data!r} is {expected} — {'✓ match' if ok else '✗ MISMATCH'}")
+    except Exception as e:
+        print(f"Error: {e}")
+
+
+def cmd_dh(args):
+    try:
+        if args.action == "bsgs":
+            x = bsgs(args.g, args.h, args.p, args.n)
+            if x is not None:
+                print(f"Discrete log x = {x}")
+                print(f"Check: {args.g}^{x} mod {args.p} = {pow(args.g, x, args.p)}")
+            else:
+                print("Not found (increase n or check inputs).")
+
+        elif args.action == "pohlig-hellman":
+            x = pohlig_hellman(args.g, args.h, args.p)
+            if x is not None:
+                print(f"Discrete log x = {x}")
+                print(f"Check: {args.g}^{x} mod {args.p} = {pow(args.g, x, args.p)}")
+            else:
+                print("Pohlig-Hellman failed (p-1 may not have small factors).")
+
+        elif args.action == "subgroup":
+            x = small_subgroup_attack(args.pub, args.g, args.p, args.factor)
+            if x is not None:
+                print(f"Secret mod {args.factor} = {x}")
+            else:
+                print("Small subgroup attack failed.")
+
+        elif args.action == "check-params":
+            result = check_dh_parameters(args.p, args.g)
+            print(f"p: {result['p']}")
+            print(f"Bits: {result['bits']}")
+            print(f"Is prime (likely): {result['is_prime']}")
+            print(f"Is safe prime: {result['is_safe_prime']}")
+            if result["g"] is not None:
+                print(f"Generator g: {result['g']}")
+            if result["small_factors_of_p_minus_1"]:
+                factors = sorted(set(result["small_factors_of_p_minus_1"]))
+                print(f"Small factors of p-1: {factors}")
+            if result["subgroup_attacks"]:
+                print("Subgroup attack feasibility:")
+                for attack in result["subgroup_attacks"]:
+                    print(f"  factor {attack['factor']}: max {attack['max_secret_bits']} bits, "
+                          f"{'FEASIBLE' if attack['feasible'] else 'infeasible'}")
+            if result["warnings"]:
+                print("Warnings:")
+                for w in result["warnings"]:
+                    print(f"  • {w}")
+    except Exception as e:
+        print(f"Error: {e}")
+
+
 # ── parser ─────────────────────────────────────────────────────────
 
 def build_parser():
@@ -465,6 +573,44 @@ Examples:
     p.add_argument("--max-depth", type=int, default=5, help="Max recursive depth (default: 5)")
     p.add_argument("--top", type=int, default=20, help="Number of top results to show (default: 20)")
     p.set_defaults(func=cmd_analyze)
+
+    # hash-ext
+    p = sub.add_parser("hash-ext", help="Hash length extension attack (MD5, SHA1, SHA256)")
+    p.add_argument("algo", choices=["md5", "sha1", "sha256"])
+    p.add_argument("hash", help="Known hash (hex)")
+    p.add_argument("append", help="Data to append")
+    p.add_argument("length", type=int, help="Byte length of (secret || original_message)")
+    p.add_argument("--verify", help="Original data to verify known hash against")
+    p.set_defaults(func=cmd_hash_ext)
+
+    # dh
+    p = sub.add_parser("dh", help="Diffie-Hellman attacks (BSGS, Pohlig-Hellman, subgroup, parameter check)")
+    dh_sub = p.add_subparsers(dest="action", required=True)
+
+    q = dh_sub.add_parser("bsgs", help="Baby-step giant-step discrete log")
+    q.add_argument("g", type=int, help="Generator")
+    q.add_argument("h", type=int, help="Result (g^x mod p)")
+    q.add_argument("p", type=int, help="Modulus")
+    q.add_argument("--n", type=int, help="Upper bound for x (default: p)")
+    q.set_defaults(func=cmd_dh)
+
+    q = dh_sub.add_parser("pohlig-hellman", help="Pohlig-Hellman DLP solver")
+    q.add_argument("g", type=int, help="Generator")
+    q.add_argument("h", type=int, help="Result (g^x mod p)")
+    q.add_argument("p", type=int, help="Modulus")
+    q.set_defaults(func=cmd_dh)
+
+    q = dh_sub.add_parser("subgroup", help="Small subgroup attack")
+    q.add_argument("pub", type=int, help="Received public key")
+    q.add_argument("g", type=int, help="Generator")
+    q.add_argument("p", type=int, help="Modulus")
+    q.add_argument("factor", type=int, help="Small divisor of p-1")
+    q.set_defaults(func=cmd_dh)
+
+    q = dh_sub.add_parser("check-params", help="Analyze DH parameters for weaknesses")
+    q.add_argument("p", type=int, help="Modulus")
+    q.add_argument("--gen", type=int, dest="g", help="Generator (optional)")
+    q.set_defaults(func=cmd_dh)
 
     # hash
     p = sub.add_parser("hash", help="Detect hash type by length/format")
